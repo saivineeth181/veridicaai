@@ -1,156 +1,95 @@
-
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Login } from './components/Login';
 import { Sidebar } from './components/Sidebar';
 import { Dashboard } from './components/Dashboard';
 import { LinkCreator } from './components/LinkCreator';
 import { LandingPage } from './components/LandingPage';
+import { Automations } from './components/Automations';
+import { api } from './services/apiService';
 import { User, LinkData } from './types';
 
-// Mock initial links
-const INITIAL_LINKS: LinkData[] = [
-  { 
-    id: '1', 
-    originalUrl: 'https://example.com/summer-sale', 
-    slug: 'sum24',
-    domain: 'neon.link', 
-    clicks: 1240, 
-    redirectApp: true, 
-    createdAt: '2023-10-24T10:00:00Z', 
-    active: true,
-    tags: ['marketing', 'sale', 'summer'],
-    expiresAt: '2025-12-31',
-    style: { color: '#00f3ff', icon: '🔥' }
-  },
-  { 
-    id: '2', 
-    originalUrl: 'https://mysite.com/blog/react-hooks', 
-    slug: 'h0oks',
-    domain: 'dev.io', 
-    clicks: 85, 
-    redirectApp: false, 
-    createdAt: '2023-10-25T14:30:00Z', 
-    active: true,
-    tags: ['dev', 'blog'],
-    style: { color: '#bc13fe', icon: '⚡' }
-  },
-  { 
-    id: '3', 
-    originalUrl: 'https://store.com/products/neon-lamp', 
-    slug: 'neon1',
-    domain: 'neon.link', 
-    clicks: 432, 
-    redirectApp: true, 
-    createdAt: '2023-10-26T09:15:00Z', 
-    active: false,
-    tags: ['product'],
-    style: { color: '#8a2be2', icon: '💡' }
-  },
-  {
-    id: '4',
-    originalUrl: 'https://limited.time/offer',
-    slug: 'exp01',
-    domain: 'neon.link',
-    clicks: 12,
-    redirectApp: false, 
-    createdAt: '2023-01-01T00:00:00Z',
-    active: true,
-    tags: ['expired', 'test'],
-    expiresAt: '2023-02-01' // Expired date
-  },
-  {
-    id: '5',
-    originalUrl: 'https://flash.sale/now',
-    slug: 'soon1',
-    domain: 'shop.xyz',
-    clicks: 850,
-    redirectApp: true,
-    createdAt: new Date().toISOString(),
-    active: true,
-    tags: ['urgent'],
-    expiresAt: new Date(Date.now() + 86400000 * 2).toISOString(), // Expires in 2 days
-    style: { color: '#ffaa00', icon: '⏳' }
-  }
-];
-
 type ViewState = 'landing' | 'login' | 'app';
+type TabState = 'dashboard' | 'create' | 'automations';
 
 const App: React.FC = () => {
   const [view, setView] = useState<ViewState>('landing');
   const [user, setUser] = useState<User | null>(null);
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'create'>('dashboard');
-  const [links, setLinks] = useState<LinkData[]>(INITIAL_LINKS);
+  const [activeTab, setActiveTab] = useState<TabState>('dashboard');
+  const [links, setLinks] = useState<LinkData[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleLogin = (userData: User) => {
+  // Load initial data when authenticated
+  useEffect(() => {
+    if (view === 'app' && user) {
+      const loadData = async () => {
+        setIsLoading(true);
+        const fetchedLinks = await api.getLinks();
+        setLinks(fetchedLinks);
+        setIsLoading(false);
+      };
+      loadData();
+    }
+  }, [view, user]);
+
+  const handleLogin = async (userData: User) => {
+    // In a real app, userData would be validated against the backend
     setUser(userData);
     setView('app');
   };
 
   const handleLogout = () => {
     setUser(null);
-    setView('landing'); // Return to landing on logout
+    setView('landing');
+    setLinks([]);
   };
 
-  const handleAddLink = (newLink: LinkData) => {
-    setLinks(prev => [newLink, ...prev]);
-    // Simulate updating usage locally for the demo
-    if (user) {
+  const handleAddLink = async (newLink: LinkData) => {
+    if (user && user.usage.linksUsed < user.usage.linksLimit) {
+      const savedLink = await api.createLink(newLink);
+      setLinks(prev => [savedLink, ...prev]);
+      setUser({
+        ...user,
+        usage: { ...user.usage, linksUsed: user.usage.linksUsed + 1 }
+      });
+    }
+  };
+
+  const handleDeleteLink = async (id: string) => {
+    const success = await api.deleteLink(id);
+    if (success) {
+      setLinks(l => l.filter(x => x.id !== id));
+      if (user) {
         setUser({
-            ...user,
-            usage: {
-                ...user.usage,
-                linksUsed: user.usage.linksUsed + 1
-            }
+          ...user,
+          usage: { ...user.usage, linksUsed: Math.max(0, user.usage.linksUsed - 1) }
         });
+      }
+    }
+  };
+
+  const handleToggleLink = async (id: string) => {
+    const link = links.find(l => l.id === id);
+    if (link) {
+      const updated = await api.updateLink(id, { active: !link.active });
+      setLinks(l => l.map(x => x.id === id ? updated : x));
     }
   };
 
   const handleUseAiCredit = () => {
-      if (user) {
-          setUser({
-              ...user,
-              usage: {
-                  ...user.usage,
-                  aiRequestsUsed: user.usage.aiRequestsUsed + 1
-              }
-          })
-      }
-  }
-
-  const handleDeleteLink = (id: string) => {
-    setLinks(prev => prev.filter(link => link.id !== id));
-    // Simulate updating usage
-    if (user) {
-        setUser({
-            ...user,
-            usage: {
-                ...user.usage,
-                linksUsed: Math.max(0, user.usage.linksUsed - 1)
-            }
-        });
+    if (user && user.usage.aiRequestsUsed < user.usage.aiRequestsLimit) {
+      setUser({
+        ...user,
+        usage: { ...user.usage, aiRequestsUsed: user.usage.aiRequestsUsed + 1 }
+      });
     }
   };
 
-  const handleToggleLink = (id: string) => {
-    setLinks(prev => prev.map(link => 
-      link.id === id ? { ...link, active: !link.active } : link
-    ));
-  };
-
-  // Render logic
-  if (view === 'landing') {
-    return <LandingPage onGetStarted={() => setView('login')} />;
-  }
-
-  if (view === 'login') {
-    return <Login onLogin={handleLogin} onBack={() => setView('landing')} />;
-  }
-
-  // App View
-  if (!user) return null; // Should not happen based on logic above
+  if (view === 'landing') return <LandingPage onGetStarted={() => setView('login')} />;
+  if (view === 'login') return <Login onLogin={handleLogin} onBack={() => setView('landing')} />;
+  if (!user) return null;
 
   return (
-    <div className="bg-[#050505] min-h-screen text-white font-sans selection:bg-neon-pink selection:text-white">
+    <div className="bg-[#050505] min-h-screen text-white font-sans">
       <Sidebar 
         activeTab={activeTab} 
         setActiveTab={setActiveTab} 
@@ -159,14 +98,11 @@ const App: React.FC = () => {
       />
       
       <main className="md:ml-64 min-h-screen relative">
-        {/* Top glow decoration */}
-        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
-        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-neon-blue/5 rounded-full blur-[100px] pointer-events-none"></div>
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-neon-blue/5 rounded-full blur-[100px] pointer-events-none"></div>
 
         <div className="relative z-10 pt-4 md:pt-0">
-            {activeTab === 'dashboard' ? (
-                <Dashboard links={links} />
-            ) : (
+            {activeTab === 'dashboard' && <Dashboard links={links} />}
+            {activeTab === 'create' && (
                 <LinkCreator 
                   onAddLink={handleAddLink} 
                   recentLinks={links} 
@@ -176,7 +112,15 @@ const App: React.FC = () => {
                   onUseAiCredit={handleUseAiCredit}
                 />
             )}
+            {activeTab === 'automations' && <Automations user={user} />}
         </div>
+
+        {isLoading && (
+          <div className="fixed bottom-6 right-6 bg-dark-card border border-white/10 px-4 py-2 rounded-xl flex items-center gap-3 animate-pulse shadow-2xl z-50">
+            <div className="w-3 h-3 bg-neon-blue rounded-full"></div>
+            <span className="text-xs text-gray-400 font-mono tracking-tighter uppercase">Syncing with Backend...</span>
+          </div>
+        )}
       </main>
     </div>
   );
