@@ -32,7 +32,6 @@ const App: React.FC = () => {
   }, [view, user]);
 
   const handleLogin = async (userData: User) => {
-    // In a real app, userData would be validated against the backend
     setUser(userData);
     setView('app');
   };
@@ -97,7 +96,7 @@ const App: React.FC = () => {
         user={user} 
       />
       
-      <main className="md:ml-64 min-h-screen relative">
+      <main className="md:ml-64 min-h-screen relative pb-24 md:pb-0">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-neon-blue/5 rounded-full blur-[100px] pointer-events-none"></div>
 
         <div className="relative z-10 pt-4 md:pt-0">
@@ -116,9 +115,9 @@ const App: React.FC = () => {
         </div>
 
         {isLoading && (
-          <div className="fixed bottom-6 right-6 bg-dark-card border border-white/10 px-4 py-2 rounded-xl flex items-center gap-3 animate-pulse shadow-2xl z-50">
+          <div className="fixed bottom-24 md:bottom-6 right-6 bg-dark-card border border-white/10 px-4 py-2 rounded-xl flex items-center gap-3 animate-pulse shadow-2xl z-50">
             <div className="w-3 h-3 bg-neon-blue rounded-full"></div>
-            <span className="text-xs text-gray-400 font-mono tracking-tighter uppercase">Syncing with Backend...</span>
+            <span className="text-xs text-gray-400 font-mono tracking-tighter uppercase">Syncing...</span>
           </div>
         )}
       </main>

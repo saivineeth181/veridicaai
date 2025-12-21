@@ -14,7 +14,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, onLog
 
   return (
     <>
-      <div className="hidden md:flex flex-col w-64 h-screen fixed left-0 top-0 bg-dark-bg border-r border-white/10 z-20">
+      {/* Desktop Sidebar */}
+      <div className="hidden md:flex flex-col w-64 h-screen fixed left-0 top-0 bg-dark-bg border-r border-white/10 z-30">
         <div className="p-8 flex items-center gap-3">
            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center shadow-neon-blue">
                 <svg className="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
@@ -84,6 +85,43 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, onLog
                   <button onClick={onLogout} className="text-[10px] text-red-500 hover:text-red-400 transition-colors uppercase font-bold tracking-wider">Logout</button>
                </div>
             </div>
+        </div>
+      </div>
+
+      {/* Mobile Bottom Navigation */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 px-4 pb-4">
+        <div className="glass-panel p-2 rounded-2xl border border-white/10 flex justify-around items-center shadow-2xl backdrop-blur-xl">
+           <button 
+             onClick={() => setActiveTab('dashboard')}
+             className={`flex flex-col items-center gap-1 p-2 rounded-xl transition-all ${activeTab === 'dashboard' ? 'text-neon-blue bg-white/5' : 'text-gray-500'}`}
+           >
+             <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+             <span className="text-[10px] font-bold uppercase tracking-widest">Stats</span>
+           </button>
+
+           <button 
+             onClick={() => setActiveTab('create')}
+             className={`flex flex-col items-center gap-1 p-2 rounded-xl transition-all ${activeTab === 'create' ? 'text-neon-pink bg-white/5' : 'text-gray-500'}`}
+           >
+             <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" /></svg>
+             <span className="text-[10px] font-bold uppercase tracking-widest">Create</span>
+           </button>
+
+           <button 
+             onClick={() => setActiveTab('automations')}
+             className={`flex flex-col items-center gap-1 p-2 rounded-xl transition-all ${activeTab === 'automations' ? 'text-neon-purple bg-white/5' : 'text-gray-500'}`}
+           >
+             <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+             <span className="text-[10px] font-bold uppercase tracking-widest">AI Tools</span>
+           </button>
+
+           <button 
+             onClick={onLogout}
+             className="flex flex-col items-center gap-1 p-2 rounded-xl text-gray-500"
+           >
+             <img src={user.avatar} alt="User" className="w-6 h-6 rounded-full border border-white/20" />
+             <span className="text-[10px] font-bold uppercase tracking-widest">Exit</span>
+           </button>
         </div>
       </div>
     </>

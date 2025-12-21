@@ -1,4 +1,3 @@
-
 import { User, LinkData, ChartDataPoint } from '../types';
 
 /**
@@ -22,7 +21,39 @@ let mockLinks: LinkData[] = [
     active: true,
     tags: ['marketing', 'sale'],
     style: { color: '#00f3ff', icon: '🔥' }
-  }
+  },
+  { 
+    id: '2', 
+    originalUrl: 'https://github.com/neon-link/docs', 
+    slug: 'docs',
+    domain: 'neon.link', 
+    clicks: 842, 
+    redirectApp: false, 
+    createdAt: new Date().toISOString(), 
+    active: true,
+    tags: ['dev', 'opensource'],
+    style: { color: '#bc13fe', icon: '📚' }
+  },
+  { 
+    id: '3', 
+    originalUrl: 'https://twitter.com/product-launch', 
+    slug: 'launch',
+    domain: 'neon.link', 
+    clicks: 2105, 
+    redirectApp: true, 
+    createdAt: new Date().toISOString(), 
+    active: true,
+    tags: ['viral', 'social'],
+    style: { color: '#0aff00', icon: '🚀' }
+  },
+  { id: '4', originalUrl: 'https://youtube.com', slug: 'yt', domain: 'neon.link', clicks: 4500, redirectApp: true, createdAt: new Date().toISOString(), active: true, style: { color: '#FF0000', icon: '📺' } },
+  { id: '5', originalUrl: 'https://instagram.com', slug: 'ig', domain: 'neon.link', clicks: 7200, redirectApp: true, createdAt: new Date().toISOString(), active: true, style: { color: '#E1306C', icon: '📸' } },
+  { id: '6', originalUrl: 'https://linkedin.com', slug: 'li', domain: 'neon.link', clicks: 1100, redirectApp: true, createdAt: new Date().toISOString(), active: true, style: { color: '#0077B5', icon: '💼' } },
+  { id: '7', originalUrl: 'https://facebook.com', slug: 'fb', domain: 'neon.link', clicks: 650, redirectApp: true, createdAt: new Date().toISOString(), active: true, style: { color: '#1877F2', icon: '👥' } },
+  { id: '8', originalUrl: 'https://tiktok.com', slug: 'tk', domain: 'neon.link', clicks: 5400, redirectApp: true, createdAt: new Date().toISOString(), active: true, style: { color: '#000000', icon: '🎵' } },
+  { id: '9', originalUrl: 'https://reddit.com', slug: 'rd', domain: 'neon.link', clicks: 2300, redirectApp: true, createdAt: new Date().toISOString(), active: true, style: { color: '#FF4500', icon: '🤖' } },
+  { id: '10', originalUrl: 'https://discord.com', slug: 'ds', domain: 'neon.link', clicks: 1800, redirectApp: true, createdAt: new Date().toISOString(), active: true, style: { color: '#5865F2', icon: '💬' } },
+  { id: '11', originalUrl: 'https://slack.com', slug: 'sl', domain: 'neon.link', clicks: 400, redirectApp: true, createdAt: new Date().toISOString(), active: true, style: { color: '#4A154B', icon: '🤝' } }
 ];
 
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
@@ -40,14 +71,14 @@ export const api = {
       name: 'Neo Anderson',
       email: 'neo@matrix.com',
       avatar: 'https://picsum.photos/seed/neo/200',
-      tier: 'free',
+      tier: 'paid',
       usage: {
           linksUsed: mockLinks.length,
-          linksLimit: 10,
-          clicksUsed: 840,
-          clicksLimit: 1000,
-          aiRequestsUsed: 3,
-          aiRequestsLimit: 10
+          linksLimit: 1000,
+          clicksUsed: mockLinks.reduce((a, b) => a + b.clicks, 0),
+          clicksLimit: 100000,
+          aiRequestsUsed: 4,
+          aiRequestsLimit: 1000
       }
     };
   },
@@ -110,29 +141,30 @@ export const api = {
     }
     
     await sleep(1200);
-    const length = timeRange === '7d' ? 7 : 30;
+    const length = timeRange === '7d' ? 7 : timeRange === '30d' ? 30 : 90;
     return {
-      // FIX: Ensure each data point has a 'value' property as required by ChartDataPoint interface
       timeSeries: Array.from({ length }, (_, i) => {
-        const clicks = Math.floor(Math.random() * 500) + 100;
+        const clicks = Math.floor(Math.random() * 800) + 200;
         return {
           name: i + 1 + (timeRange === '7d' ? ' Day' : ''),
           clicks: clicks,
-          users: Math.floor(Math.random() * 300) + 50,
+          users: Math.floor(clicks * 0.7),
           value: clicks
         };
       }),
       countries: [
-        { name: 'USA', value: 450 },
-        { name: 'India', value: 320 },
-        { name: 'UK', value: 210 },
-        { name: 'Germany', value: 150 },
+        { name: 'USA', value: 8400 },
+        { name: 'India', value: 5200 },
+        { name: 'UK', value: 4100 },
+        { name: 'Germany', value: 2500 },
+        { name: 'Brazil', value: 1800 },
       ],
       os: [
-        { name: 'Windows', value: 45 },
-        { name: 'iOS', value: 30 },
-        { name: 'Android', value: 15 },
-        { name: 'MacOS', value: 10 },
+        { name: 'iOS', value: 4500 },
+        { name: 'Android', value: 3800 },
+        { name: 'Windows', value: 1200 },
+        { name: 'MacOS', value: 900 },
+        { name: 'Linux', value: 400 },
       ]
     };
   }
