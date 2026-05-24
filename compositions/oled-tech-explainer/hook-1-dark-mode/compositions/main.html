@@ -1,0 +1,313 @@
+<template id="oled-main-h1-template">
+  <div
+    data-composition-id="oled-main-h1"
+    data-width="1080"
+    data-height="1920"
+    data-duration="35"
+  >
+    <!-- ══════════════════════════════════════════
+         SCENE 1 — HOOK: Dark Mode Secret (0–6s)
+         ══════════════════════════════════════════ -->
+    <div id="scene-1" class="scene">
+      <div class="scene-bg s1-bg"></div>
+      <div class="scene-content">
+        <div id="cat-badge" class="category-badge">🖤 DISPLAY SECRET</div>
+        <div class="hook-text-block">
+          <div class="hook-line telugu-text">Phone lo Dark mode vaadithe</div>
+          <div class="hook-line telugu-text">nijamga battery save avthunda?</div>
+          <div class="hook-line telugu-text accent-line">Meere shock avtharu!</div>
+        </div>
+        <div id="callout-badge" class="callout-pill yellow-pill">DOES DARK MODE WORK? 🖤</div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         SCENE 2 — TRUTH: OLED = AMOLED (6–16s)
+         ══════════════════════════════════════════ -->
+    <div id="scene-2" class="scene">
+      <div class="scene-bg s2-bg"></div>
+      <div class="scene-content">
+        <div id="truth-label" class="scene-label">First basic clear cheddam! 💡</div>
+        <div id="comparison-row">
+          <div id="oled-box" class="tech-box">OLED</div>
+          <div id="equals-sign" class="equals-char">≈</div>
+          <div id="amoled-box" class="tech-box">AMOLED</div>
+        </div>
+        <div id="brand-note" class="brand-note">(Just brand names! 😄)</div>
+        <div class="truth-text-block">
+          <div class="truth-text-line telugu-text">Prathi pixel ki own light untundi.</div>
+          <div class="truth-text-line telugu-text">"Dark Mode" lo pixels off avuthayi,</div>
+          <div class="truth-text-line telugu-text">battery super ga save avthundi.</div>
+        </div>
+        <div id="darkmode-badge" class="callout-pill dark-pill">🖤 DARK MODE = SAVE BATTERY</div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         SCENE 3 — WINNER: LTPO King (16–28s)
+         ══════════════════════════════════════════ -->
+    <div id="scene-3" class="scene">
+      <div class="scene-bg s3-bg"></div>
+      <div class="scene-content">
+        <div id="winner-label" class="scene-label king-label">THE DISPLAY KING</div>
+        <div id="crown-emoji" class="hero-emoji">👑</div>
+        <div id="ltpo-text" class="ltpo-title">LTPO</div>
+        <div id="ltpo-sublabel" class="sublabel-text">Adaptive Refresh Rate</div>
+        <div id="hz-section">
+          <div id="hz-current-row">
+            <span id="hz-counter">1</span><span class="hz-unit">Hz</span>
+          </div>
+          <div id="hz-slider-container">
+            <div class="hz-end-label">1Hz</div>
+            <div id="hz-slider-wrap">
+              <div id="hz-track"></div>
+              <div id="hz-dot"></div>
+            </div>
+            <div class="hz-end-label">120Hz</div>
+          </div>
+          <div id="hz-labels-row">
+            <div class="hz-label">🔋 Battery Save</div>
+            <div class="hz-label">🎮 Smooth Gaming</div>
+          </div>
+        </div>
+        <div id="hz-badge" class="callout-pill cyan-pill">1Hz ↔️ 120Hz ⚡ AUTO MAGIC</div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════
+         SCENE 4 — CTA: Comment Your Phone (28–35s)
+         ══════════════════════════════════════════ -->
+    <div id="scene-4" class="scene">
+      <div class="scene-bg s4-bg"></div>
+      <div class="scene-content">
+        <div id="cta-intro" class="cta-intro-text telugu-text">Flagship phones anni ippudu LTPO tho ne vasthunnayi!</div>
+        <div id="cta-main-1" class="cta-main-text">COMMENT</div>
+        <div id="cta-main-2" class="cta-main-text">YOUR PHONE</div>
+        <div id="arrow-emoji" class="hero-emoji">👇</div>
+        <div id="cta-badge" class="callout-pill yellow-pill telugu-text">Mee phone model comment cheyandi!</div>
+        <div id="follow-text" class="follow-text">Follow for more tech tips! 🚀</div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="oled-main-h1"] {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        background: #0a0a0f;
+        overflow: hidden;
+        font-family: "Space Grotesk", sans-serif;
+        color: #ffffff;
+      }
+      .scene {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+      }
+      #scene-1 { opacity: 1; z-index: 2; }
+      #scene-2, #scene-3, #scene-4 { z-index: 1; }
+      .scene-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .s1-bg {
+        background: radial-gradient(
+          ellipse 860px 1000px at 50% 52%,
+          rgba(0,212,255,0.16) 0%,
+          rgba(124,58,237,0.08) 55%,
+          transparent 75%
+        );
+      }
+      .s2-bg {
+        background: radial-gradient(
+          ellipse 860px 900px at 50% 50%,
+          rgba(0,180,255,0.13) 0%,
+          rgba(0,212,255,0.06) 60%,
+          transparent 80%
+        );
+      }
+      .s3-bg {
+        background: radial-gradient(
+          ellipse 900px 1060px at 50% 44%,
+          rgba(124,58,237,0.24) 0%,
+          rgba(0,212,255,0.09) 58%,
+          transparent 78%
+        );
+      }
+      .s4-bg {
+        background: radial-gradient(
+          ellipse 820px 920px at 50% 54%,
+          rgba(168,85,247,0.2) 0%,
+          rgba(0,212,255,0.07) 65%,
+          transparent 84%
+        );
+      }
+      .scene-content {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        padding: 80px 70px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+      }
+      .telugu-text { font-family: "Noto Sans Telugu", "Space Grotesk", sans-serif; }
+      .category-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 32px;
+        border: 2px solid rgba(0,212,255,0.55);
+        border-radius: 60px;
+        font-size: 32px;
+        font-weight: 600;
+        color: #00d4ff;
+        letter-spacing: 0.06em;
+        background: rgba(0,212,255,0.07);
+        opacity: 0;
+      }
+      .hook-text-block {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        text-align: center;
+      }
+      .hook-line {
+        font-size: 88px;
+        font-weight: 900;
+        line-height: 1.1;
+        color: #ffffff;
+        text-align: center;
+        text-shadow: 0 4px 28px rgba(0,0,0,0.55);
+        opacity: 0;
+      }
+      .hook-line.accent-line { color: #00d4ff; }
+      .callout-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 18px 38px;
+        border-radius: 70px;
+        font-size: 44px;
+        font-weight: 800;
+        text-align: center;
+        letter-spacing: 0.02em;
+        max-width: 940px;
+        opacity: 0;
+      }
+      .yellow-pill { background: #fbbf24; color: #0a0a0f; }
+      .dark-pill { background: rgba(0,0,0,0.55); border: 2px solid rgba(255,255,255,0.25); color: #ffffff; }
+      .cyan-pill { background: rgba(0,212,255,0.12); border: 2px solid rgba(0,212,255,0.45); color: #00d4ff; }
+      .scene-label { font-size: 36px; font-weight: 600; color: #94a3b8; letter-spacing: 0.03em; text-align: center; }
+      .king-label { color: #00d4ff; letter-spacing: 0.12em; text-transform: uppercase; font-size: 34px; }
+      #comparison-row { display: flex; align-items: center; justify-content: center; gap: 20px; }
+      .tech-box {
+        display: flex; align-items: center; justify-content: center;
+        width: 290px; height: 190px;
+        border: 3px solid rgba(0,212,255,0.38); border-radius: 22px;
+        font-size: 96px; font-weight: 900; color: #ffffff;
+        background: rgba(0,212,255,0.05); letter-spacing: -0.02em;
+      }
+      .equals-char { font-size: 110px; font-weight: 900; color: #fbbf24; line-height: 1; }
+      .brand-note { font-size: 38px; font-weight: 500; color: #64748b; font-style: italic; text-align: center; }
+      .truth-text-block { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+      .truth-text-line { font-size: 52px; font-weight: 700; color: #e2e8f0; text-align: center; line-height: 1.25; }
+      .hero-emoji { font-size: 140px; line-height: 1; text-align: center; }
+      .ltpo-title {
+        font-size: 158px; font-weight: 900; line-height: 0.95;
+        letter-spacing: -0.03em; text-align: center;
+        background: linear-gradient(135deg, #00d4ff 0%, #a855f7 100%);
+        -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      }
+      .sublabel-text { font-size: 44px; font-weight: 600; color: #ffffff; text-align: center; letter-spacing: 0.03em; }
+      #hz-section { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+      #hz-current-row { font-size: 72px; font-weight: 900; color: #00d4ff; text-align: center; line-height: 1; font-variant-numeric: tabular-nums; }
+      .hz-unit { font-size: 46px; font-weight: 700; color: rgba(0,212,255,0.75); }
+      #hz-slider-container { display: flex; align-items: center; justify-content: center; gap: 18px; width: 100%; }
+      .hz-end-label { font-size: 34px; font-weight: 700; color: #475569; min-width: 88px; text-align: center; flex-shrink: 0; }
+      #hz-slider-wrap { width: 700px; position: relative; height: 52px; display: flex; align-items: center; flex-shrink: 0; }
+      #hz-track { position: absolute; left: 0; right: 0; height: 6px; background: rgba(255,255,255,0.14); border-radius: 3px; transform: scaleX(0); transform-origin: left center; }
+      #hz-dot { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%; background: #00d4ff; box-shadow: 0 0 30px rgba(0,212,255,0.95); z-index: 2; opacity: 0; }
+      #hz-labels-row { display: flex; justify-content: space-between; width: 100%; padding: 0 16px; }
+      .hz-label { font-size: 38px; font-weight: 700; color: #64748b; }
+      .cta-intro-text { font-size: 48px; font-weight: 700; color: #64748b; text-align: center; line-height: 1.35; }
+      .cta-main-text { font-size: 96px; font-weight: 900; color: #ffffff; text-align: center; line-height: 1.0; letter-spacing: -0.02em; text-shadow: 0 0 70px rgba(0,212,255,0.28); }
+      .follow-text { font-size: 48px; font-weight: 700; color: #00d4ff; text-align: center; }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      (function () {
+        window.__timelines = window.__timelines || {};
+        var tl = gsap.timeline({ paused: true });
+
+        tl.fromTo(".s1-bg", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.9, ease: "power2.out" }, 0);
+        tl.to(".s1-bg", { scale: 1.09, duration: 3, ease: "sine.inOut" }, 0.9);
+        tl.to(".s1-bg", { scale: 1, duration: 2, ease: "sine.inOut" }, 3.9);
+        tl.fromTo("#cat-badge", { y: -55, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "back.out(1.7)" }, 0.15);
+        tl.fromTo(".hook-line", { y: 75, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, ease: "power3.out", stagger: 0.2 }, 0.4);
+        tl.fromTo("#callout-badge", { x: 160, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, 1.5);
+        tl.to("#callout-badge", { scale: 1.06, duration: 0.65, ease: "sine.inOut", repeat: 3, yoyo: true }, 2.3);
+        tl.to("#scene-1", { opacity: 0, duration: 0.5, ease: "power2.in" }, 5.5);
+
+        tl.to("#scene-2", { opacity: 1, duration: 0.45 }, 6.0);
+        tl.fromTo(".s2-bg", { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.65, ease: "power2.out" }, 6.0);
+        tl.fromTo("#truth-label", { y: -38, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 6.2);
+        tl.fromTo("#oled-box", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.7)" }, 6.7);
+        tl.fromTo("#equals-sign", { scale: 0, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.42, ease: "back.out(2.5)" }, 7.05);
+        tl.fromTo("#amoled-box", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.7)" }, 7.2);
+        tl.fromTo("#brand-note", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 7.8);
+        tl.fromTo(".truth-text-line", { y: 42, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power2.out", stagger: 0.25 }, 8.6);
+        tl.fromTo("#darkmode-badge", { x: -140, opacity: 0 }, { x: 0, opacity: 1, duration: 0.65, ease: "expo.out" }, 10.3);
+        tl.to("#darkmode-badge", { scale: 1.06, duration: 0.6, ease: "sine.inOut", repeat: 3, yoyo: true }, 11.3);
+        tl.to("#scene-2", { opacity: 0, duration: 0.6, ease: "power2.in" }, 15.4);
+
+        tl.to("#scene-3", { opacity: 1, duration: 0.45 }, 16.0);
+        tl.fromTo(".s3-bg", { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: "power2.out" }, 16.0);
+        tl.to(".s3-bg", { scale: 1.07, duration: 6, ease: "sine.inOut" }, 16.8);
+        tl.to(".s3-bg", { scale: 1, duration: 5, ease: "sine.inOut" }, 22.8);
+        tl.fromTo("#winner-label", { y: -38, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 16.2);
+        tl.fromTo("#crown-emoji", { scale: 0, y: -60 }, { scale: 1, y: 0, duration: 0.78, ease: "back.out(2.5)" }, 16.5);
+        tl.to("#crown-emoji", { y: -24, duration: 0.45, ease: "sine.inOut", repeat: 5, yoyo: true }, 17.4);
+        tl.fromTo("#ltpo-text", { scale: 0.48, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.82, ease: "back.out(1.4)" }, 17.0);
+        tl.fromTo("#ltpo-sublabel", { y: 38, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 18.1);
+        tl.fromTo("#hz-current-row", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.52, ease: "back.out(1.5)" }, 18.4);
+        tl.fromTo(".hz-end-label", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out", stagger: 0.12 }, 18.5);
+        tl.to("#hz-track", { scaleX: 1, duration: 0.72, ease: "power2.out" }, 18.55);
+        tl.to("#hz-dot", { opacity: 1, duration: 0.28, ease: "power1.out" }, 18.65);
+        tl.to("#hz-dot", { x: 668, duration: 3.5, ease: "power1.inOut" }, 18.7);
+        var hzState = { val: 1 };
+        tl.to(hzState, { val: 120, duration: 3.5, ease: "power1.inOut",
+          onUpdate: function () {
+            var el = document.getElementById("hz-counter");
+            if (el) el.textContent = Math.round(hzState.val);
+          }
+        }, 18.7);
+        tl.fromTo(".hz-label", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out", stagger: 0.2 }, 20.9);
+        tl.fromTo("#hz-badge", { scale: 0.78, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.62, ease: "back.out(1.7)" }, 22.4);
+        tl.to("#hz-badge", { scale: 1.06, duration: 0.65, ease: "sine.inOut", repeat: 3, yoyo: true }, 23.4);
+        tl.to("#scene-3", { opacity: 0, duration: 0.6, ease: "power2.in" }, 27.4);
+
+        tl.to("#scene-4", { opacity: 1, duration: 0.45 }, 28.0);
+        tl.fromTo(".s4-bg", { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.65, ease: "power2.out" }, 28.0);
+        tl.fromTo("#cta-intro", { y: 48, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 28.2);
+        tl.fromTo(".cta-main-text", { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.75, ease: "back.out(1.5)", stagger: 0.12 }, 28.85);
+        tl.fromTo("#arrow-emoji", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: "back.out(2.2)" }, 29.5);
+        tl.to("#arrow-emoji", { y: 30, duration: 0.5, ease: "sine.inOut", repeat: 8, yoyo: true }, 30.1);
+        tl.fromTo("#cta-badge", { x: -115, opacity: 0 }, { x: 0, opacity: 1, duration: 0.65, ease: "expo.out" }, 30.7);
+        tl.fromTo("#follow-text", { y: 38, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 31.7);
+        tl.to("#scene-4", { opacity: 0, duration: 0.8, ease: "power2.in" }, 34.2);
+
+        window.__timelines["oled-main-h1"] = tl;
+      })();
+    </script>
+  </div>
+</template>
